@@ -1,4 +1,7 @@
-﻿namespace CustomerAccount.Models
+﻿using Employees;
+
+
+namespace CustomerAccounts
 {
     interface IPaymentOperations
     {
@@ -20,10 +23,7 @@
             get { return balance; }
             set
             {
-                if (value < 0)
-                {
-                    throw new ArgumentOutOfRangeException(nameof(value), "Balance Can\'t Be Negative.");
-                }
+                Validators.ThrowIfNegative(value, nameof(Balance));
                 balance = value;
             }
         }
@@ -47,10 +47,18 @@
 
         public bool Pay(decimal amount)
         {
-            if (amount > Balance || amount <= 0)
+            if (amount <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(amount), "Either Your Balance Is Lower Than Your Amount Pay Or Amount Is Lower Than 1");
+                throw new ArgumentOutOfRangeException(nameof(amount), "Your Amount Pay Is Lower Than 1");
             }
+
+            else if(amount > Balance)
+            {
+                Console.WriteLine("Your Balance Is Lower Than Your Amount Pay");
+                return false;
+            }
+
+            Balance -= amount;
             Console.WriteLine("Payment Was Successfull!");
             return true;
         }

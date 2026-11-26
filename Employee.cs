@@ -1,4 +1,4 @@
-﻿namespace Employee.Models
+﻿namespace Employees
 {
     public static class Validators
     {

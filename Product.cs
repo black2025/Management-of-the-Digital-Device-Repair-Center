@@ -1,6 +1,6 @@
-﻿namespace Product.Models
+﻿namespace Products
 {
-    enum PartCategory
+    public enum PartCategory
     {
         RAM,
         SSD,
@@ -11,10 +11,10 @@
 
     class Product
     {
-        public string Name;
-        public decimal Price;
-        public int Quantity;
-        public PartCategory Category;
+        public string Name { get; set; }
+        public decimal Price { get; set; }
+        public int Quantity { get; set; }
+        public PartCategory Category { get; set; }
 
         public Product(string name, decimal price, int quantity, PartCategory category)
         {
