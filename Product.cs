@@ -1,4 +1,6 @@
-﻿namespace Products
+﻿using Employees;
+
+namespace Products
 {
     public enum PartCategory
     {
@@ -11,10 +13,30 @@
 
     class Product
     {
+        private decimal price;
+        private int quantity;
+
         public string Name { get; set; }
-        public decimal Price { get; set; }
-        public int Quantity { get; set; }
         public PartCategory Category { get; set; }
+        public decimal Price
+        {
+            get => price;
+            set
+            {
+                Validators.ThrowIfNegative(value, nameof(Price));
+                price = value;
+            }
+        }
+
+        public int Quantity
+        {
+            get => quantity;
+            set
+            {
+                Validators.ThrowIfNegative((decimal)value, nameof(Quantity));
+                quantity = value;
+            }
+        }
 
         public Product(string name, decimal price, int quantity, PartCategory category)
         {
@@ -51,7 +73,7 @@
             }
             else
             {
-                Console.WriteLine("Failed To Set New Quantity, Check The Value!");
+                Validators.ThrowIfNegative(quantity, nameof(Quantity));
             }
         }
 

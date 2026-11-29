@@ -1,4 +1,5 @@
-﻿using CustomerAccounts;
+﻿using System.IO;
+using CustomerAccounts;
 using Employees;
 using Products;
 
@@ -110,9 +111,9 @@ namespace RepairOrders
                 throw new ArgumentOutOfRangeException(nameof(quantity), "Quantity Must Be Bigger Than 0");
             }
 
-            if (Status == RepairStatus.Cancelled || Status == RepairStatus.Completed)
+            if (Status == RepairStatus.Cancelled || Status == RepairStatus.Completed || Status == RepairStatus.InProgress)
             {
-                throw new InvalidOperationException("Cannot add parts to a cancelled or completed repair order.");
+                throw new InvalidOperationException("Cannot add parts to a cancelled, completed, or in-progress repair order.");
             }
 
             foreach (OrderPartItem item in parts)
@@ -195,6 +196,9 @@ namespace RepairOrders
             }
 
             Status = RepairStatus.Completed;
+
+            string logLine = $"Tracking: {TrackingCode} | Customer: {CustomerName} | Device: {DeviceType} - {DeviceModel} | Total: {CalculateTotal()}{Environment.NewLine}";
+            File.AppendAllText("repair_history.txt", logLine);
         }
     }
 }
